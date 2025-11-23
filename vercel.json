@@ -2,12 +2,12 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/main.py"
+      "destination": "/api/main"
     }
   ],
   "functions": {
-    "main.py": {
-      "runtime": "python3.12"
+    "api/main.py": {
+      "runtime": "python@3.12"  // Hata veren satır buydu!
     }
   }
 }
