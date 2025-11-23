@@ -1,0 +1,15 @@
+# Node.js Bağımlılıkları ve Derleme Çıktıları
+/node_modules
+/.next
+/out
+/npm-debug.log
+/yarn-error.log
+
+# Python Ortam ve Geçici Dosyaları
+/__pycache__
+/venv
+/env
+*.pyc
+
+# Veritabanı Dosyası (Veri tutarsızlığını önlemek için Git'e eklenmemeli)
+/skincare.db

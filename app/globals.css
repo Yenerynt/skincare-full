@@ -1,0 +1,269 @@
+/* === MARKA TEMASI: #e31e2a (kırmızı) ve #58595b (gri) === */
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+  background: #fafafa;
+  color: #58595b;
+}
+
+/* ==== HEADER ==== */
+
+.header {
+  width: 100%;
+  padding: 20px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-radius: 18px;
+  box-sizing: border-box;
+}
+
+.header-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #58595b;
+}
+
+/* ==== LAYOUT ==== */
+
+.page-root {
+  min-height: 100vh;
+  padding: 32px;
+  display: flex;
+  justify-content: center;
+  background: #f5f5f5;
+  box-sizing: border-box;
+}
+
+.page-layout {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+/* ==== CARD ==== */
+
+.card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+}
+
+.card-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #58595b;
+}
+
+.card-subtitle {
+  color: #7b7d7f;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* ==== FORM GRID ==== */
+
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ==== INPUT & SELECT ==== */
+
+.field-label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+  color: #58595b;
+}
+
+.field-required {
+  color: #e31e2a !important;
+}
+
+.text-input,
+.select-input,
+.textarea-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #d1d1d1;
+  background: #ffffff;
+  font-size: 14px;
+  color: #58595b;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.text-input:focus,
+.select-input:focus,
+.textarea-input:focus {
+  border-color: #e31e2a;
+  box-shadow: 0 0 0 3px rgba(227, 30, 42, 0.18);
+}
+
+/* ==== CHECKBOX ==== */
+
+.checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #58595b;
+}
+
+.checkbox-row input[type="checkbox"] {
+  accent-color: #e31e2a;
+}
+
+/* ==== ERROR BOX ==== */
+
+.error-box {
+  padding: 10px 12px;
+  background: #ffe5e7;
+  border: 1px solid #f3b5ba;
+  color: #b31923;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+/* ==== BUTTON ==== */
+
+.primary-button {
+  padding: 14px 22px;
+  border-radius: 50px;
+  background: #e31e2a;
+  color: white;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 15px;
+}
+
+.primary-button:hover {
+  background: #c11925;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(227, 30, 42, 0.28);
+}
+
+.primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ==== REPORT AREA ==== */
+
+.report-placeholder {
+  font-size: 14px;
+  color: #888888;
+}
+
+.report-root {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #58595b;
+}
+
+.report-root h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #e31e2a;
+  margin-bottom: 10px;
+}
+
+.report-root h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #58595b;
+  margin: 16px 0 6px;
+}
+
+.report-root p {
+  margin-bottom: 10px;
+}
+
+.report-root ul {
+  margin-left: 20px;
+  list-style: disc;
+  color: #58595b;
+}
+
+/* ====== RESPONSIVE TASARIM ====== */
+
+@media (max-width: 900px) {
+  .page-root {
+    padding: 20px;
+  }
+
+  .header {
+    padding: 16px 18px;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header-title {
+    font-size: 18px;
+  }
+
+  .page-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-root {
+    padding: 12px;
+  }
+
+  .header {
+    padding: 12px 14px;
+    border-radius: 14px;
+    flex-wrap: wrap;
+  }
+
+  .header-title {
+    font-size: 16px;
+  }
+
+  .page-layout {
+    gap: 16px;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .primary-button {
+    width: 100%;
+    text-align: center;
+  }
+}

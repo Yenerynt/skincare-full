@@ -1,0 +1,9 @@
+{
+  "intro": "Personal skincare file for {name}. Based on your age ({age}), gender ({gender}) and skin type ({skin_type}), we prepared a personalized routine for you.",
+  "skin_summary": "Skin type: {skin_type}. Main concerns you mentioned: {problems}. Care goals: {goals}.",
+  "lifestyle_tips": "General lifestyle tips:\n{lifestyle}\n- Try to drink at least 1.5–2 liters of water a day.\n- Regular, sufficient sleep (ideally before 23:00) supports the skin barrier.\n- Avoid washing your face with very hot water; prefer lukewarm water.\n- Think of sunscreen as a non-negotiable step in your daily routine.\n",
+  "lifestyle_placeholder": "For example: I go to bed late, drink a lot of coffee, I don’t exercise...",
+  "daily_morning_text": "Suggested morning routine:\n1. Cleanse your face with a gentle cleanser.\n2. Use a light toner if you like.\n3. Apply a targeted serum (for acne, spots or hydration).\n4. Apply a moisturizer suitable for your skin type.\n5. Finish with a sunscreen of at least SPF 30.\n",
+  "daily_night_text": "Suggested evening routine:\n1. If you are wearing makeup or sunscreen, remove it gently first.\n2. Wash your face with a suitable cleanser.\n3. Apply treatment products or serums (for acne, spots or anti-aging).\n4. Finish with a barrier-supporting moisturizer.\n",
+  "weekly_routine": "Weekly care suggestions:\n- 1–2 times a week you can use an exfoliant suitable for your skin type.\n- 1–2 times a week you can use a hydrating mask or clay mask (according to your skin type).\n- Introduce new active ingredients (retinol, acids, etc.) slowly; start with 1–2 nights a week.\n"
+}
