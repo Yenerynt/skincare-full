@@ -1,13 +1,3 @@
 {
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/main"
-    }
-  ],
-  "functions": {
-    "api/main.py": {
-      "runtime": "python@3"
-    }
-  }
+  "version": 2
 }

@@ -2,21 +2,16 @@ import os
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-# Supabase bağlantı dizeniz (Connection String) için Ortam Değişkeni kullanın.
-# Vercel'de bu değişkeni ayarladığınızda, kod otomatik olarak Supabase'e bağlanacaktır.
-# Şifrenizin kod içinde görünmemesi için bu yöntem zorunludur.
+# Önce ortam değişkeninden DATABASE_URL'i okumayı dene
 SQLALCHEMY_DATABASE_URL = os.environ.get("DATABASE_URL")
 
-# Engine oluştur
-# PostgreSQL kullandığımız için SQLite'a özgü olan connect_args parametresini kaldırdık.
+# Eğer tanımlı değilse (lokal geliştirme ortamı için) SQLite'a fallback yap
 if not SQLALCHEMY_DATABASE_URL:
-    # Ortam Değişkeni tanımlanmamışsa hata fırlatılır.
-    raise ValueError("DATABASE_URL Ortam Değişkeni tanımlanmalıdır!")
+    # skincare-app/api klasöründen çalışıyorsun, bu yüzden aynı klasördeki skincare.db dosyasını kullanır
+    SQLALCHEMY_DATABASE_URL = "sqlite:///skincare.db"
 
-# Supabase PostgreSQL bağlantısı (psycopg2 driver'ının requirements.txt'te olması zorunludur)
-engine = create_engine(
-    SQLALCHEMY_DATABASE_URL
-)
+# Engine oluştur
+engine = create_engine(SQLALCHEMY_DATABASE_URL)
 
 # Session oluşturucu
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
