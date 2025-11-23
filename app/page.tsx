@@ -13,45 +13,213 @@ const SKIN_TYPES = [
   { key: "dry", labelKey: "skin_dry", fallback: "Kuru" },
   { key: "oily", labelKey: "skin_oily", fallback: "Yağlı" },
   { key: "combination", labelKey: "skin_combination", fallback: "Karma" },
-  { key: "sensitive", labelKey: "skin_sensitive", fallback: "Hassas" }
+  { key: "sensitive", labelKey: "skin_sensitive", fallback: "Hassas" },
 ];
 
 const PROBLEMS = [
   { key: "acne", labelKey: "problem_acne", fallback: "Akne / sivilce" },
-  { key: "blackheads", labelKey: "problem_blackheads", fallback: "Siyah nokta" },
+  {
+    key: "blackheads",
+    labelKey: "problem_blackheads",
+    fallback: "Siyah nokta",
+  },
   { key: "redness", labelKey: "problem_redness", fallback: "Kızarıklık" },
-  { key: "dryness", labelKey: "problem_dryness", fallback: "Kuruluk / pullanma" },
+  {
+    key: "dryness",
+    labelKey: "problem_dryness",
+    fallback: "Kuruluk / pullanma",
+  },
   { key: "spots", labelKey: "problem_spots", fallback: "Leke" },
-  { key: "pores", labelKey: "problem_pores", fallback: "Gözenek problemi" }
+  { key: "pores", labelKey: "problem_pores", fallback: "Gözenek problemi" },
 ];
 
 const GOALS = [
-  { key: "hydration", labelKey: "goal_hydration", fallback: "Daha nemli bir cilt" },
-  { key: "antiaging", labelKey: "goal_antiaging", fallback: "Anti-aging / ince çizgiler" },
-  { key: "brightening", labelKey: "goal_brightening", fallback: "Leke açma / daha aydınlık görünüm" },
-  { key: "acne_control", labelKey: "goal_acne_control", fallback: "Akne kontrolü" },
-  { key: "pore_refining", labelKey: "goal_pore_refining", fallback: "Gözenek sıkılaştırma" }
+  {
+    key: "hydration",
+    labelKey: "goal_hydration",
+    fallback: "Daha nemli bir cilt",
+  },
+  {
+    key: "antiaging",
+    labelKey: "goal_antiaging",
+    fallback: "Anti-aging / ince çizgiler",
+  },
+  {
+    key: "brightening",
+    labelKey: "goal_brightening",
+    fallback: "Leke açma / daha aydınlık görünüm",
+  },
+  {
+    key: "acne_control",
+    labelKey: "goal_acne_control",
+    fallback: "Akne kontrolü",
+  },
+  {
+    key: "pore_refining",
+    labelKey: "goal_pore_refining",
+    fallback: "Gözenek sıkılaştırma",
+  },
 ];
 
+// NOT: "Other / Diğer" seçeneği her şehir listesinde sonda yer alıyor
 const COUNTRIES = [
   { code: "", name: "", dialCode: "" },
-  { code: "TR", name: "Turkey", dialCode: "+90",
-    cities: ["Adana","Ankara","Antalya","Bursa","Denizli","Diyarbakır","Eskişehir","Gaziantep","Istanbul","Izmir","Kayseri","Kocaeli","Konya","Mersin","Samsun","Trabzon"] },
-  { code: "AZ", name: "Azerbaijan", dialCode: "+994", cities: ["Baku","Ganja","Sumqayit"] },
-  { code: "GE", name: "Georgia", dialCode: "+995", cities: ["Tbilisi","Batumi","Kutaisi"] },
-  { code: "AM", name: "Armenia", dialCode: "+374" },
+  {
+    code: "TR",
+    name: "Turkey",
+    dialCode: "+90",
+    cities: [
+      "Adana",
+      "Ankara",
+      "Antalya",
+      "Bursa",
+      "Denizli",
+      "Diyarbakır",
+      "Eskişehir",
+      "Gaziantep",
+      "Istanbul",
+      "Izmir",
+      "Kayseri",
+      "Kocaeli",
+      "Konya",
+      "Mersin",
+      "Samsun",
+      "Trabzon",
+      "Other / Diğer",
+    ],
+  },
+  {
+    code: "AZ",
+    name: "Azerbaijan",
+    dialCode: "+994",
+    cities: ["Baku", "Ganja", "Sumqayit", "Other / Diğer"],
+  },
+  {
+    code: "GE",
+    name: "Georgia",
+    dialCode: "+995",
+    cities: ["Tbilisi", "Batumi", "Kutaisi", "Other / Diğer"],
+  },
+  { code: "AM", name: "Armenia", dialCode: "+374", cities: ["Yerevan", "Other / Diğer"] },
 
-  { code: "DE", name: "Germany", dialCode: "+49", cities: ["Berlin","Hamburg","Munich","Cologne"] },
-  { code: "FR", name: "France", dialCode: "+33", cities: ["Paris","Lyon","Marseille"] },
-  { code: "NL", name: "Netherlands", dialCode: "+31", cities: ["Amsterdam","Rotterdam","Utrecht"] },
-  { code: "GB", name: "United Kingdom", dialCode: "+44", cities: ["London","Manchester","Birmingham"] },
-  { code: "ES", name: "Spain", dialCode: "+34", cities: ["Madrid","Barcelona","Valencia"] },
+  {
+    code: "DE",
+    name: "Germany",
+    dialCode: "+49",
+    cities: ["Berlin", "Hamburg", "Munich", "Cologne", "Other / Diğer"],
+  },
+  {
+    code: "FR",
+    name: "France",
+    dialCode: "+33",
+    cities: ["Paris", "Lyon", "Marseille", "Other / Diğer"],
+  },
+  {
+    code: "NL",
+    name: "Netherlands",
+    dialCode: "+31",
+    cities: ["Amsterdam", "Rotterdam", "Utrecht", "Other / Diğer"],
+  },
+  {
+    code: "GB",
+    name: "United Kingdom",
+    dialCode: "+44",
+    cities: ["London", "Manchester", "Birmingham", "Other / Diğer"],
+  },
+  {
+    code: "ES",
+    name: "Spain",
+    dialCode: "+34",
+    cities: ["Madrid", "Barcelona", "Valencia", "Other / Diğer"],
+  },
 
-  { code: "AE", name: "United Arab Emirates", dialCode: "+971", cities: ["Dubai","Abu Dhabi","Sharjah"] },
-  { code: "SA", name: "Saudi Arabia", dialCode: "+966", cities: ["Riyadh","Jeddah","Dammam"] },
+  {
+    code: "AE",
+    name: "United Arab Emirates",
+    dialCode: "+971",
+    cities: ["Dubai", "Abu Dhabi", "Sharjah", "Other / Diğer"],
+  },
+  {
+    code: "SA",
+    name: "Saudi Arabia",
+    dialCode: "+966",
+    cities: ["Riyadh", "Jeddah", "Dammam", "Other / Diğer"],
+  },
 
-  { code: "US", name: "United States", dialCode: "+1", cities: ["New York","Los Angeles","Chicago"] },
-  { code: "CA", name: "Canada", dialCode: "+1", cities: ["Toronto","Vancouver","Montreal"] }
+  {
+    code: "US",
+    name: "United States",
+    dialCode: "+1",
+    cities: ["New York", "Los Angeles", "Chicago", "Other / Diğer"],
+  },
+  {
+    code: "CA",
+    name: "Canada",
+    dialCode: "+1",
+    cities: ["Toronto", "Vancouver", "Montreal", "Other / Diğer"],
+  },
+
+  // ✅ Yeni eklenen ülkeler
+  {
+    code: "LB",
+    name: "Lebanon",
+    dialCode: "+961",
+    cities: ["Beirut", "Tripoli", "Sidon", "Zahle", "Tyre", "Other / Diğer"],
+  },
+  {
+    code: "IQ",
+    name: "Iraq",
+    dialCode: "+964",
+    cities: ["Baghdad", "Erbil", "Basra", "Mosul", "Other / Diğer"],
+  },
+  {
+    code: "SY",
+    name: "Syria",
+    dialCode: "+963",
+    cities: ["Damascus", "Aleppo", "Homs", "Latakia", "Other / Diğer"],
+  },
+  {
+    code: "IR",
+    name: "Iran",
+    dialCode: "+98",
+    cities: ["Tehran", "Isfahan", "Shiraz", "Tabriz", "Mashhad", "Other / Diğer"],
+  },
+  {
+    code: "JO",
+    name: "Jordan",
+    dialCode: "+962",
+    cities: ["Amman", "Irbid", "Zarqa", "Aqaba", "Other / Diğer"],
+  },
+  {
+    code: "XK",
+    name: "Kosovo",
+    dialCode: "+383",
+    cities: ["Pristina", "Prizren", "Peja", "Gjakova", "Other / Diğer"],
+  },
+  {
+    code: "CY",
+    name: "Cyprus",
+    dialCode: "+357",
+    cities: ["Nicosia", "Limassol", "Larnaca", "Famagusta", "Other / Diğer"],
+  },
+  {
+    code: "KR",
+    name: "South Korea",
+    dialCode: "+82",
+    cities: ["Seoul", "Busan", "Incheon", "Daegu", "Other / Diğer"],
+  },
+  {
+    code: "JP",
+    name: "Japan",
+    dialCode: "+81",
+    cities: ["Tokyo", "Osaka", "Kyoto", "Yokohama", "Other / Diğer"],
+  },
+  {
+    code: "RU",
+    name: "Russia",
+    dialCode: "+7",
+    cities: ["Moscow", "Saint Petersburg", "Kazan", "Novosibirsk", "Other / Diğer"],
+  },
 ];
 
 export default function Home() {
@@ -78,9 +246,14 @@ export default function Home() {
   const [report, setReport] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const selectedCountry = COUNTRIES.find((c) => c.code === countryCode) || null;
+  const selectedCountry =
+    COUNTRIES.find((c) => c.code === countryCode) || null;
 
-  const toggleInArray = (value: string, array: string[], setter: (v: string[]) => void) => {
+  const toggleInArray = (
+    value: string,
+    array: string[],
+    setter: (v: string[]) => void
+  ) => {
     if (array.includes(value)) setter(array.filter((v) => v !== value));
     else setter([...array, value]);
   };
@@ -105,7 +278,7 @@ export default function Home() {
     if (!age.trim()) return setError("Yaş zorunludur.");
     if (!gender.trim()) return setError("Cinsiyet zorunludur.");
     if (!countryCode) return setError("Ülke zorunludur.");
-    if (!city.trim()) return setError("Şehir zorunludur.");
+    // ŞEHİR ARTIK ZORUNLU DEĞİL
     if (!email.trim()) return setError("E-posta zorunludur.");
     if (!skinType.trim()) return setError("Cilt tipi zorunludur.");
 
@@ -122,9 +295,9 @@ export default function Home() {
       goals: selectedGoals,
       lifestyle: lifestyle || null,
       country,
-      city,
+      city: city || null,
       email,
-      phone
+      phone,
     };
 
     setLoading(true);
@@ -132,7 +305,7 @@ export default function Home() {
       const res = await fetch(`${BACKEND_URL}/api/plan`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-lang": lang },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
       setReport(data);
@@ -146,11 +319,12 @@ export default function Home() {
   return (
     <main className="page-root">
       <div style={{ maxWidth: "1200px", width: "100%" }}>
-        
         {/* HEADER */}
         <div className="header">
           <div style={{ flex: 1 }}>
-            <h1 className="header-title">{t("app_title", "Kişisel Cilt Bakım Asistanı")}</h1>
+            <h1 className="header-title">
+              {t("app_title", "Kişisel Cilt Bakım Asistanı")}
+            </h1>
           </div>
           <div style={{ flex: 1, textAlign: "center" }}>
             <Image src="/bernlabsvg.svg" alt="logo" width={120} height={40} />
@@ -162,15 +336,14 @@ export default function Home() {
 
         {/* FORM & REPORT */}
         <div className="page-layout">
-          
           {/* FORM */}
           <div className="card">
             <form onSubmit={handleSubmit} className="form-grid">
-
               {/* NAME */}
               <div>
                 <label className="field-label">
-                  {t("name", "İsim")} <span className="field-required">*</span>
+                  {t("name", "İsim")}{" "}
+                  <span className="field-required">*</span>
                 </label>
                 <input
                   className="text-input"
@@ -182,7 +355,8 @@ export default function Home() {
               {/* AGE */}
               <div>
                 <label className="field-label">
-                  {t("age", "Yaş")} <span className="field-required">*</span>
+                  {t("age", "Yaş")}{" "}
+                  <span className="field-required">*</span>
                 </label>
                 <input
                   type="number"
@@ -197,7 +371,8 @@ export default function Home() {
               {/* GENDER */}
               <div>
                 <label className="field-label">
-                  {t("gender", "Cinsiyet")} <span className="field-required">*</span>
+                  {t("gender", "Cinsiyet")}{" "}
+                  <span className="field-required">*</span>
                 </label>
                 <select
                   className="select-input"
@@ -205,7 +380,9 @@ export default function Home() {
                   onChange={(e) => setGender(e.target.value)}
                 >
                   <option value="">Seçiniz</option>
-                  <option value="female">{t("gender_female", "Kadın")}</option>
+                  <option value="female">
+                    {t("gender_female", "Kadın")}
+                  </option>
                   <option value="male">{t("gender_male", "Erkek")}</option>
                   <option value="other">{t("gender_other", "Diğer")}</option>
                 </select>
@@ -214,7 +391,8 @@ export default function Home() {
               {/* COUNTRY */}
               <div>
                 <label className="field-label">
-                  {t("country", "Ülke")} <span className="field-required">*</span>
+                  {t("country", "Ülke")}{" "}
+                  <span className="field-required">*</span>
                 </label>
                 <select
                   className="select-input"
@@ -222,7 +400,7 @@ export default function Home() {
                   onChange={handleCountryChange}
                 >
                   <option value="">Seçiniz</option>
-                  {COUNTRIES.map((c) => (
+                  {COUNTRIES.filter((c) => c.code).map((c) => (
                     <option key={c.code} value={c.code}>
                       {c.name}
                     </option>
@@ -230,10 +408,10 @@ export default function Home() {
                 </select>
               </div>
 
-              {/* CITY */}
+              {/* CITY (Zorunlu değil) */}
               <div>
                 <label className="field-label">
-                  {t("city", "Şehir")} <span className="field-required">*</span>
+                  {t("city", "Şehir")}
                 </label>
                 {selectedCountry?.cities ? (
                   <select
@@ -260,7 +438,8 @@ export default function Home() {
               {/* EMAIL */}
               <div>
                 <label className="field-label">
-                  {t("email", "E-posta")} <span className="field-required">*</span>
+                  {t("email", "E-posta")}{" "}
+                  <span className="field-required">*</span>
                 </label>
                 <input
                   type="email"
@@ -338,7 +517,11 @@ export default function Home() {
                         type="checkbox"
                         checked={selectedGoals.includes(g.key)}
                         onChange={() =>
-                          toggleInArray(g.key, selectedGoals, setSelectedGoals)
+                          toggleInArray(
+                            g.key,
+                            selectedGoals,
+                            setSelectedGoals
+                          )
                         }
                       />
                       {t(g.labelKey, g.fallback)}
@@ -351,7 +534,7 @@ export default function Home() {
               <div>
                 <label className="field-label">
                   {t("lifestyle", "Eklemek istediklerin")}
-</label>
+                </label>
                 <textarea
                   className="textarea-input"
                   rows={4}
@@ -367,7 +550,9 @@ export default function Home() {
                 className="primary-button"
                 disabled={loading}
               >
-                {loading ? "Hazırlanıyor..." : "Cilt bakım dosyamı oluştur"}
+                {loading
+                  ? "Hazırlanıyor..."
+                  : "Cilt bakım dosyamı oluştur"}
               </button>
             </form>
           </div>
@@ -387,7 +572,9 @@ export default function Home() {
                 <p>{report.skin_summary}</p>
 
                 <h3>{t("report_lifestyle", "Yaşam Tarzı Önerileri")}</h3>
-                <p>{report.lifestyle_tips}</p>
+                <p style={{ whiteSpace: "pre-line" }}>
+                  {report.lifestyle_tips}
+                </p>
 
                 <h3>{t("report_morning", "Sabah Rutini")}</h3>
                 <p>{report.daily_morning_text}</p>
@@ -395,7 +582,9 @@ export default function Home() {
                   {report.products?.morning_routine?.map((s: any) => (
                     <li key={s.step}>
                       {s.step}. {s.type} —{" "}
-                      <a href={s.product.url} target="_blank">{s.product.name}</a>
+                      <a href={s.product.url} target="_blank">
+                        {s.product.name}
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -406,7 +595,9 @@ export default function Home() {
                   {report.products?.night_routine?.map((s: any) => (
                     <li key={s.step}>
                       {s.step}. {s.type} —{" "}
-                      <a href={s.product.url} target="_blank">{s.product.name}</a>
+                      <a href={s.product.url} target="_blank">
+                        {s.product.name}
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -416,7 +607,6 @@ export default function Home() {
               </div>
             )}
           </div>
-
         </div>
       </div>
     </main>

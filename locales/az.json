@@ -1,9 +1,0 @@
-{
-  "intro": "{name} üçün şəxsi dəriyə qulluq faylı. Yaşınız ({age}), cinsiniz ({gender}) və dəri tipiniz ({skin_type}) əsasında sizin üçün fərdiləşdirilmiş rutin hazırladıq.",
-  "skin_summary": "Dəri tipiniz: {skin_type}. Göstərdiyiniz əsas narahatlıqlar: {problems}. Baxım məqsədləriniz: {goals}.",
-  "lifestyle_tips": "Ümumi həyat tərzi tövsiyələri:\n{lifestyle}\n- Gündə ən azı 1,5–2 litr su içməyə çalışın.\n- Mütəmadi və kifayət qədər yuxu (mümkünsə 23:00-dan əvvəl yatmaq) dəri baryerini dəstəkləyir.\n- Üzünüzü çox isti su ilə yumaqdan çəkinin; ilıq su üstünlük verin.\n- Günəş qoruyucusunu gündəlik rutinin ayrılmaz hissəsi kimi düşünün.\n",
-  "lifestyle_placeholder": "Məsələn: Gec yatırama, çox qəhvə içirəm, idman etmirəm...",
-  "daily_morning_text": "Səhər rutini tövsiyəsi:\n1. Üzünüzü nazik təmizləyici ilə yuyun.\n2. İstəsəniz, yüngül tonik istifadə edin.\n3. Hədəf yönümlü serum vurun (sızanaq, ləkə və ya nəmləndirmə üçün).\n4. Dəri tipinizə uyğun nəmləndirici çəkin.\n5. Ən az SPF 30 olan günəş kremi ilə tamamlayın.\n",
-  "daily_night_text": "Axşam rutini tövsiyəsi:\n1. Makiyaj və ya günəş kremi varsa, əvvəlcə onu nazik şəkildə təmizləyin.\n2. Üzünüzü uyğun təmizləyici ilə yuyun.\n3. Müalicə məhsullarını və ya serumları tətbiq edin (sızanaq/ləkə/anti-aging üçün).\n4. Dəri baryerini gücləndirən nəmləndirici ilə rutini bitirin.\n",
-  "weekly_routine": "Həftəlik baxım tövsiyələri:\n- Həftədə 1–2 dəfə dəri tipinizə uyğun pilinq istifadə edə bilərsiniz.\n- Həftədə 1–2 dəfə nəmləndirici maska və ya gil maskası istifadə edin (dəri tipinizə görə seçim edin).\n- Yeni aktiv maddələrə (retinol, turşular və s.) yavaş başlayın; əvvəlcə həftədə 1–2 gecə istifadə edin.\n"
-}
