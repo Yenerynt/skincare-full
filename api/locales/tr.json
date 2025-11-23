@@ -1,0 +1,9 @@
+{
+  "intro": "{name} için kişisel cilt bakım dosyası. {age} yaşında, {gender} ve {skin_type} cilt tipine göre senin için kişiselleştirilmiş bir rutin hazırladık.",
+  "skin_summary": "Cilt tipin: {skin_type}. Belirttiğin başlıca sorunlar: {problems}. Bakım hedeflerin: {goals}.",
+  "lifestyle_tips": "Genel yaşam tarzı önerileri:\n{lifestyle}\n- Günde en az 1,5–2 litre su tüketmeye çalış.\n- Düzenli ve yeterli uyku (mümkünse 23:00 öncesi uyumak) cilt bariyerini destekler.\n- Cildi çok sıcak suyla yıkamaktan kaçın; ılık su tercih et.\n- Güneş koruyucuyu, günlük rutinin vazgeçilmez adımı olarak düşün.\n",
+  "lifestyle_placeholder": "Örneğin: Geç yatıyorum, çok kahve içiyorum, spor yapmıyorum...",
+  "daily_morning_text": "Sabah rutini önerisi:\n1. Nazik bir temizleyici ile yüzünü yıka.\n2. İsteğine göre hafif bir tonik kullan.\n3. Hedef odaklı serumunu uygula (akne, leke veya nem desteği).\n4. Cilt tipine uygun nemlendirici uygula.\n5. En az SPF 30 içeren bir güneş kremi ile bitir.\n",
+  "daily_night_text": "Akşam rutini önerisi:\n1. Makyaj veya güneş kremi varsa önce nazikçe temizle.\n2. Cildini uygun bir temizleyici ile yıka.\n3. Tedavi ürünlerini veya serumlarını uygula (akne/leke/anti-aging odaklı).\n4. Cilt bariyerini güçlendiren bir nemlendirici ile rutini bitir.\n",
+  "weekly_routine": "Haftalık bakım önerileri:\n- Haftada 1–2 kez, cilt tipine uygun bir peeling uygulayabilirsin.\n- Haftada 1–2 kez nem maskesi veya kil maskesi kullan (cilt tipine göre seçim yap).\n- Yeni aktif içeriklere (retinol, asitler vb.) yavaş başla; önce haftada 1–2 gece uygula.\n"
+}

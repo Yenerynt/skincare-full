@@ -3,13 +3,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 import sqlite3
 import csv
-import os
-import sys
-
-# PROJE KÖKÜNÜ PYTHON PATH'İNE EKLE (../)
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if BASE_DIR not in sys.path:
-    sys.path.append(BASE_DIR)
 
 from database import Base, engine, SessionLocal
 from models import Product
@@ -23,6 +16,8 @@ from recommender import recommend_products
 from locales.i18n import t, normalize_lang
 from locales.ip_lang import detect_lang_from_ip
 
+# İKLİM SERVİSİ
+from climate_service import get_location_climate_sentence
 
 
 # ---------------------------
@@ -30,7 +25,7 @@ from locales.ip_lang import detect_lang_from_ip
 # ---------------------------
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="Skincare AI Backend", version="0.7.2")
+app = FastAPI(title="Skincare AI Backend", version="0.8.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -46,19 +41,11 @@ app.add_middleware(
 # ---------------------------
 @app.middleware("http")
 async def language_middleware(request: Request, call_next):
-    """
-    - Eğer header'da x-lang varsa onu kullanır (ör: tr, en, az, ru)
-    - Yoksa IP'den dil tahmini yapar
-    - Hata olursa 'en'e düşer
-    """
     forced = request.headers.get("x-lang")
-    try:
-        if forced:
-            lang = normalize_lang(forced)
-        else:
-            lang = await detect_lang_from_ip(request)
-    except Exception:
-        lang = "en"
+    if forced:
+        lang = normalize_lang(forced)
+    else:
+        lang = await detect_lang_from_ip(request)
 
     request.state.lang = lang
     response = await call_next(request)
@@ -110,8 +97,7 @@ def init_products(token: str):
     cursor = conn.cursor()
 
     try:
-        # BOM'lu dosyalarda header sorunu yaşamamak için utf-8-sig
-        with open("multilang_products.csv", "r", encoding="utf-8-sig") as f:
+        with open("multilang_products.csv", "r", encoding="utf-8") as f:
             reader = csv.DictReader(f)
 
             TYPE_MAP = {
@@ -153,22 +139,16 @@ def init_products(token: str):
                         type_az      = excluded.type_az,
                         type_ru      = excluded.type_ru,
                         product_type = excluded.product_type,
-                        skin_types   = excluded.skin_types,
-                        problems     = excluded.problems,
-                        use_time     = excluded.use_time,
-                        url          = excluded.url,
-                        notes        = excluded.notes
+                        url          = excluded.url
                     """,
                     (
                         pid,
                         row["name_tr"], row["name_en"], row["name_az"], row["name_ru"],
                         row["type_tr"], row["type_en"], row["type_az"], row["type_ru"],
                         product_type,
-                        "",    # skin_types (şimdilik boş)
-                        "",    # problems   (şimdilik boş)
-                        None,  # use_time
+                        "", "", None,
                         url,
-                        None,  # notes
+                        None,
                     ),
                 )
                 count += 1
@@ -177,7 +157,6 @@ def init_products(token: str):
         return {"status": "ok", "imported": count}
 
     except Exception as e:
-        conn.rollback()
         raise HTTPException(status_code=500, detail=str(e))
 
     finally:
@@ -255,7 +234,6 @@ async def create_plan(
         severity=None,
     )
 
-    # Ürün önerileri
     rec = recommend_products(db, analysis, lang=lang)
 
     # intro: gender / skin_type lokalize
@@ -269,6 +247,7 @@ async def create_plan(
         city=plan.city or "",
         country=plan.country or "",
         email=plan.email or "",
+        phone=plan.phone or "",
     )
 
     # skin_summary: skin_type + problems + goals lokalize
@@ -280,11 +259,21 @@ async def create_plan(
         goals=", ".join(goals_list),
     )
 
+    # lifestyle_tips: kullanıcının yazdıkları
     lifestyle_tips = t(
         lang,
         "lifestyle_tips",
         lifestyle=plan.lifestyle or "",
     )
+
+    # İKLİM BAZLI KISA NOT (şehir+ülke+ay'a göre)
+    climate_notes = await get_location_climate_sentence(
+        city=plan.city,
+        country=plan.country,
+        lang=lang,
+    )
+    if climate_notes:
+        lifestyle_tips = lifestyle_tips + "\n\n" + climate_notes
 
     return PlanReport(
         intro=intro,
