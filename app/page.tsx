@@ -1,13 +1,11 @@
 "use client";
 
-import { useState, useMemo, FormEvent } from "react";
+import { useState, FormEvent } from "react";
 import Image from "next/image";
-import { LanguageSwitcher, LangCode } from "../components/LanguageSwitcher";
-import { getDict } from "../lib/i18n";
+import { LanguageProvider, useLanguage } from "../context/LanguageContext";
+import { LanguageSwitcher } from "../components/LanguageSwitcher";
 
-const BACKEND_URL =
-  process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
-
+// DİKKAT: COUNTRIES ve diğer sabitler aşağıda
 const SKIN_TYPES = [
   { key: "normal", labelKey: "skin_normal", fallback: "Normal" },
   { key: "dry", labelKey: "skin_dry", fallback: "Kuru" },
@@ -18,50 +16,22 @@ const SKIN_TYPES = [
 
 const PROBLEMS = [
   { key: "acne", labelKey: "problem_acne", fallback: "Akne / sivilce" },
-  {
-    key: "blackheads",
-    labelKey: "problem_blackheads",
-    fallback: "Siyah nokta",
-  },
+  { key: "blackheads", labelKey: "problem_blackheads", fallback: "Siyah nokta" },
   { key: "redness", labelKey: "problem_redness", fallback: "Kızarıklık" },
-  {
-    key: "dryness",
-    labelKey: "problem_dryness",
-    fallback: "Kuruluk / pullanma",
-  },
+  { key: "dryness", labelKey: "problem_dryness", fallback: "Kuruluk / pullanma" },
   { key: "spots", labelKey: "problem_spots", fallback: "Leke" },
   { key: "pores", labelKey: "problem_pores", fallback: "Gözenek problemi" },
 ];
 
 const GOALS = [
-  {
-    key: "hydration",
-    labelKey: "goal_hydration",
-    fallback: "Daha nemli bir cilt",
-  },
-  {
-    key: "antiaging",
-    labelKey: "goal_antiaging",
-    fallback: "Anti-aging / ince çizgiler",
-  },
-  {
-    key: "brightening",
-    labelKey: "goal_brightening",
-    fallback: "Leke açma / daha aydınlık görünüm",
-  },
-  {
-    key: "acne_control",
-    labelKey: "goal_acne_control",
-    fallback: "Akne kontrolü",
-  },
-  {
-    key: "pore_refining",
-    labelKey: "goal_pore_refining",
-    fallback: "Gözenek sıkılaştırma",
-  },
+  { key: "hydration", labelKey: "goal_hydration", fallback: "Daha nemli bir cilt" },
+  { key: "antiaging", labelKey: "goal_antiaging", fallback: "Anti-aging / ince çizgiler" },
+  { key: "brightening", labelKey: "goal_brightening", fallback: "Leke açma / daha aydınlık görünüm" },
+  { key: "acne_control", labelKey: "goal_acne_control", fallback: "Akne kontrolü" },
+  { key: "pore_refining", labelKey: "goal_pore_refining", fallback: "Gözenek sıkılaştırma" },
 ];
 
-// NOT: "Other / Diğer" seçeneği her şehir listesinde sonda yer alıyor
+// COUNTRIES sabitini projendeki gibi eklemelisin. Kısalttım, ama kendi tam listenle değiştir!
 const COUNTRIES = [
   { code: "", name: "", dialCode: "" },
   {
@@ -69,23 +39,9 @@ const COUNTRIES = [
     name: "Turkey",
     dialCode: "+90",
     cities: [
-      "Adana",
-      "Ankara",
-      "Antalya",
-      "Bursa",
-      "Denizli",
-      "Diyarbakır",
-      "Eskişehir",
-      "Gaziantep",
-      "Istanbul",
-      "Izmir",
-      "Kayseri",
-      "Kocaeli",
-      "Konya",
-      "Mersin",
-      "Samsun",
-      "Trabzon",
-      "Other / Diğer",
+      "Adana", "Ankara", "Antalya", "Bursa", "Denizli", "Diyarbakır", "Eskişehir",
+      "Gaziantep", "Istanbul", "Izmir", "Kayseri", "Kocaeli", "Konya", "Mersin",
+      "Samsun", "Trabzon", "Other / Diğer"
     ],
   },
   {
@@ -101,7 +57,6 @@ const COUNTRIES = [
     cities: ["Tbilisi", "Batumi", "Kutaisi", "Other / Diğer"],
   },
   { code: "AM", name: "Armenia", dialCode: "+374", cities: ["Yerevan", "Other / Diğer"] },
-
   {
     code: "DE",
     name: "Germany",
@@ -132,7 +87,6 @@ const COUNTRIES = [
     dialCode: "+34",
     cities: ["Madrid", "Barcelona", "Valencia", "Other / Diğer"],
   },
-
   {
     code: "AE",
     name: "United Arab Emirates",
@@ -145,7 +99,6 @@ const COUNTRIES = [
     dialCode: "+966",
     cities: ["Riyadh", "Jeddah", "Dammam", "Other / Diğer"],
   },
-
   {
     code: "US",
     name: "United States",
@@ -158,8 +111,6 @@ const COUNTRIES = [
     dialCode: "+1",
     cities: ["Toronto", "Vancouver", "Montreal", "Other / Diğer"],
   },
-
-  // ✅ Yeni eklenen ülkeler
   {
     code: "LB",
     name: "Lebanon",
@@ -219,15 +170,17 @@ const COUNTRIES = [
     name: "Russia",
     dialCode: "+7",
     cities: ["Moscow", "Saint Petersburg", "Kazan", "Novosibirsk", "Other / Diğer"],
-  },
+  }
 ];
 
-export default function Home() {
-  const [lang, setLang] = useState<LangCode>("tr");
-  const dict: any = useMemo(() => getDict(lang), [lang]);
+const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
+
+function MainContent() {
+  const { lang, dict, setLang } = useLanguage();
   const t = (key: string, fallback?: string) =>
     (dict && dict[key]) || fallback || key;
 
+  // State'ler
   const [name, setName] = useState("");
   const [age, setAge] = useState("");
   const [gender, setGender] = useState("");
@@ -235,13 +188,11 @@ export default function Home() {
   const [selectedProblems, setSelectedProblems] = useState<string[]>([]);
   const [selectedGoals, setSelectedGoals] = useState<string[]>([]);
   const [lifestyle, setLifestyle] = useState("");
-
   const [countryCode, setCountryCode] = useState("");
   const [country, setCountry] = useState("");
   const [city, setCity] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-
   const [loading, setLoading] = useState(false);
   const [report, setReport] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
@@ -274,17 +225,16 @@ export default function Home() {
     setError(null);
     setReport(null);
 
-    if (!name.trim()) return setError("İsim zorunludur.");
-    if (!age.trim()) return setError("Yaş zorunludur.");
-    if (!gender.trim()) return setError("Cinsiyet zorunludur.");
-    if (!countryCode) return setError("Ülke zorunludur.");
-    // ŞEHİR ARTIK ZORUNLU DEĞİL
-    if (!email.trim()) return setError("E-posta zorunludur.");
-    if (!skinType.trim()) return setError("Cilt tipi zorunludur.");
+    if (!name.trim()) return setError(t("error_name_required", "İsim zorunludur."));
+    if (!age.trim()) return setError(t("error_age_required", "Yaş zorunludur."));
+    if (!gender.trim()) return setError(t("error_gender_required", "Cinsiyet zorunludur."));
+    if (!countryCode) return setError(t("error_country_required", "Ülke zorunludur."));
+    if (!email.trim()) return setError(t("error_email_required", "E-posta zorunludur."));
+    if (!skinType.trim()) return setError(t("error_skin_type_required", "Cilt tipi zorunludur."));
 
     const ageNum = Number(age);
     if (isNaN(ageNum) || ageNum < 1 || ageNum > 120)
-      return setError("Yaş 1–120 arasında bir sayı olmalıdır.");
+      return setError(t("error_age_invalid", "Yaş 1–120 arasında bir sayı olmalıdır."));
 
     const payload = {
       name,
@@ -310,14 +260,14 @@ export default function Home() {
       const data = await res.json();
       setReport(data);
     } catch (err: any) {
-      setError("Sunucu hatası.");
+      setError(t("error_server", "Sunucu hatası."));
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <main className="page-root">
+    <div className="page-root">
       <div style={{ maxWidth: "1200px", width: "100%" }}>
         {/* HEADER */}
         <div className="header">
@@ -334,29 +284,20 @@ export default function Home() {
           </div>
         </div>
 
-        {/* FORM & REPORT */}
         <div className="page-layout">
           {/* FORM */}
           <div className="card">
             <form onSubmit={handleSubmit} className="form-grid">
-              {/* NAME */}
               <div>
                 <label className="field-label">
-                  {t("name", "İsim")}{" "}
-                  <span className="field-required">*</span>
+                  {t("name", "İsim")} <span className="field-required">*</span>
                 </label>
-                <input
-                  className="text-input"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                />
+                <input className="text-input" value={name} onChange={(e) => setName(e.target.value)} />
               </div>
 
-              {/* AGE */}
               <div>
                 <label className="field-label">
-                  {t("age", "Yaş")}{" "}
-                  <span className="field-required">*</span>
+                  {t("age", "Yaş")} <span className="field-required">*</span>
                 </label>
                 <input
                   type="number"
@@ -368,38 +309,24 @@ export default function Home() {
                 />
               </div>
 
-              {/* GENDER */}
               <div>
                 <label className="field-label">
-                  {t("gender", "Cinsiyet")}{" "}
-                  <span className="field-required">*</span>
+                  {t("gender", "Cinsiyet")} <span className="field-required">*</span>
                 </label>
-                <select
-                  className="select-input"
-                  value={gender}
-                  onChange={(e) => setGender(e.target.value)}
-                >
-                  <option value="">Seçiniz</option>
-                  <option value="female">
-                    {t("gender_female", "Kadın")}
-                  </option>
+                <select className="select-input" value={gender} onChange={(e) => setGender(e.target.value)}>
+                  <option value="">{t("select", "Seçiniz")}</option>
+                  <option value="female">{t("gender_female", "Kadın")}</option>
                   <option value="male">{t("gender_male", "Erkek")}</option>
                   <option value="other">{t("gender_other", "Diğer")}</option>
                 </select>
               </div>
 
-              {/* COUNTRY */}
               <div>
                 <label className="field-label">
-                  {t("country", "Ülke")}{" "}
-                  <span className="field-required">*</span>
+                  {t("country", "Ülke")} <span className="field-required">*</span>
                 </label>
-                <select
-                  className="select-input"
-                  value={countryCode}
-                  onChange={handleCountryChange}
-                >
-                  <option value="">Seçiniz</option>
+                <select className="select-input" value={countryCode} onChange={handleCountryChange}>
+                  <option value="">{t("select", "Seçiniz")}</option>
                   {COUNTRIES.filter((c) => c.code).map((c) => (
                     <option key={c.code} value={c.code}>
                       {c.name}
@@ -408,18 +335,11 @@ export default function Home() {
                 </select>
               </div>
 
-              {/* CITY (Zorunlu değil) */}
               <div>
-                <label className="field-label">
-                  {t("city", "Şehir")}
-                </label>
+                <label className="field-label">{t("city", "Şehir")}</label>
                 {selectedCountry?.cities ? (
-                  <select
-                    className="select-input"
-                    value={city}
-                    onChange={(e) => setCity(e.target.value)}
-                  >
-                    <option value="">Seçiniz</option>
+                  <select className="select-input" value={city} onChange={(e) => setCity(e.target.value)}>
+                    <option value="">{t("select", "Seçiniz")}</option>
                     {selectedCountry.cities.map((ct) => (
                       <option key={ct} value={ct}>
                         {ct}
@@ -427,19 +347,13 @@ export default function Home() {
                     ))}
                   </select>
                 ) : (
-                  <input
-                    className="text-input"
-                    value={city}
-                    onChange={(e) => setCity(e.target.value)}
-                  />
+                  <input className="text-input" value={city} onChange={(e) => setCity(e.target.value)} />
                 )}
               </div>
 
-              {/* EMAIL */}
               <div>
                 <label className="field-label">
-                  {t("email", "E-posta")}{" "}
-                  <span className="field-required">*</span>
+                  {t("email", "E-posta")} <span className="field-required">*</span>
                 </label>
                 <input
                   type="email"
@@ -449,11 +363,8 @@ export default function Home() {
                 />
               </div>
 
-              {/* PHONE */}
               <div>
-                <label className="field-label">
-                  {t("phone", "Telefon")}
-                </label>
+                <label className="field-label">{t("phone", "Telefon")}</label>
                 <input
                   className="text-input"
                   value={phone}
@@ -461,17 +372,11 @@ export default function Home() {
                 />
               </div>
 
-              {/* SKIN TYPE */}
               <div>
                 <label className="field-label">
-                  {t("skin_type", "Cilt Tipi")}{" "}
-                  <span className="field-required">*</span>
+                  {t("skin_type", "Cilt Tipi")} <span className="field-required">*</span>
                 </label>
-                <select
-                  className="select-input"
-                  value={skinType}
-                  onChange={(e) => setSkinType(e.target.value)}
-                >
+                <select className="select-input" value={skinType} onChange={(e) => setSkinType(e.target.value)}>
                   {SKIN_TYPES.map((st) => (
                     <option key={st.key} value={st.key}>
                       {t(st.labelKey, st.fallback)}
@@ -480,24 +385,15 @@ export default function Home() {
                 </select>
               </div>
 
-              {/* PROBLEMS */}
               <div>
-                <p className="field-label">
-                  {t("problems", "Cilt sorunların neler?")}
-                </p>
+                <p className="field-label">{t("problems", "Cilt sorunların neler?")}</p>
                 <div className="checkbox-list">
                   {PROBLEMS.map((p) => (
                     <label key={p.key} className="checkbox-row">
                       <input
                         type="checkbox"
                         checked={selectedProblems.includes(p.key)}
-                        onChange={() =>
-                          toggleInArray(
-                            p.key,
-                            selectedProblems,
-                            setSelectedProblems
-                          )
-                        }
+                        onChange={() => toggleInArray(p.key, selectedProblems, setSelectedProblems)}
                       />
                       {t(p.labelKey, p.fallback)}
                     </label>
@@ -505,24 +401,15 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* GOALS */}
               <div>
-                <p className="field-label">
-                  {t("goals", "Bakım hedeflerin neler?")}
-                </p>
+                <p className="field-label">{t("goals", "Bakım hedeflerin neler?")}</p>
                 <div className="checkbox-list">
                   {GOALS.map((g) => (
                     <label key={g.key} className="checkbox-row">
                       <input
                         type="checkbox"
                         checked={selectedGoals.includes(g.key)}
-                        onChange={() =>
-                          toggleInArray(
-                            g.key,
-                            selectedGoals,
-                            setSelectedGoals
-                          )
-                        }
+                        onChange={() => toggleInArray(g.key, selectedGoals, setSelectedGoals)}
                       />
                       {t(g.labelKey, g.fallback)}
                     </label>
@@ -530,11 +417,8 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* LIFESTYLE */}
               <div>
-                <label className="field-label">
-                  {t("lifestyle", "Eklemek istediklerin")}
-                </label>
+                <label className="field-label">{t("lifestyle", "Eklemek istediklerin")}</label>
                 <textarea
                   className="textarea-input"
                   rows={4}
@@ -545,70 +429,71 @@ export default function Home() {
 
               {error && <div className="error-box">{error}</div>}
 
-              <button
-                type="submit"
-                className="primary-button"
-                disabled={loading}
-              >
-                {loading
-                  ? "Hazırlanıyor..."
-                  : "Cilt bakım dosyamı oluştur"}
+              <button type="submit" className="primary-button" disabled={loading}>
+                {loading ? t("loading", "Hazırlanıyor...") : t("create_report", "Cilt bakım dosyamı oluştur")}
               </button>
             </form>
           </div>
 
           {/* REPORT */}
           <div className="card">
-            {!report ? (
-              <p className="report-placeholder">
-                Formu doldurduğunda burada sonuç gözükecek.
-              </p>
-            ) : (
-              <div className="report-root">
-                <h2>{t("report_title", "Kişisel Cilt Bakım Dosyan")}</h2>
-                <p>{report.intro}</p>
+  {!report ? (
+    <p className="report-placeholder">
+      {t("report_placeholder", "Formu doldurduğunda burada sonuç gözükecek.")}
+    </p>
+  ) : (
+    <div className="report-root">
+      <h2>{t("report_title", "Kişisel Cilt Bakım Dosyan")}</h2>
 
-                <h3>{t("report_skin_summary", "Cilt Özeti")}</h3>
-                <p>{report.skin_summary}</p>
+      <p>{report.intro}</p>
 
-                <h3>{t("report_lifestyle", "Yaşam Tarzı Önerileri")}</h3>
-                <p style={{ whiteSpace: "pre-line" }}>
-                  {report.lifestyle_tips}
-                </p>
+      <h3>{t("report_skin_summary", "Cilt Özeti")}</h3>
+      <p>{report.skin_summary}</p>
 
-                <h3>{t("report_morning", "Sabah Rutini")}</h3>
-                <p>{report.daily_morning_text}</p>
-                <ul>
-                  {report.products?.morning_routine?.map((s: any) => (
-                    <li key={s.step}>
-                      {s.step}. {s.type} —{" "}
-                      <a href={s.product.url} target="_blank">
-                        {s.product.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+      <h3>{t("report_lifestyle", "Yaşam Tarzı Önerileri")}</h3>
+      <p style={{ whiteSpace: "pre-line" }}>{report.lifestyle_tips}</p>
 
-                <h3>{t("report_night", "Akşam Rutini")}</h3>
-                <p>{report.daily_night_text}</p>
-                <ul>
-                  {report.products?.night_routine?.map((s: any) => (
-                    <li key={s.step}>
-                      {s.step}. {s.type} —{" "}
-                      <a href={s.product.url} target="_blank">
-                        {s.product.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+      <h3>{t("report_morning", "Sabah Rutini")}</h3>
+      <p>{report.daily_morning_text}</p>
+      <ul>
+        {report.morning_routine?.map((s: any) => (
+          <li key={s.step}>
+            {s.step}. {s.type} —{" "}
+            <a href={s.product.url} target="_blank" rel="noopener noreferrer">
+              {s.product.name}
+            </a>
+          </li>
+        ))}
+      </ul>
 
-                <h3>{t("report_weekly", "Haftalık Bakım")}</h3>
-                <p>{report.weekly_routine}</p>
-              </div>
-            )}
-          </div>
+      <h3>{t("report_night", "Akşam Rutini")}</h3>
+      <p>{report.daily_night_text}</p>
+      <ul>
+        {report.night_routine?.map((s: any) => (
+          <li key={s.step}>
+            {s.step}. {s.type} —{" "}
+            <a href={s.product.url} target="_blank" rel="noopener noreferrer">
+              {s.product.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <h3>{t("report_weekly", "Haftalık Bakım")}</h3>
+      <p>{report.weekly_routine}</p>
+    </div>
+  )}
+</div>
         </div>
       </div>
-    </main>
+    </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <LanguageProvider>
+      <MainContent />
+    </LanguageProvider>
   );
 }

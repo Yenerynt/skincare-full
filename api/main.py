@@ -9,11 +9,11 @@ from models import Product
 from schemas import (
     AnalysisResult,
     PlanRequest,
-    PlanReport,
+    RecommendationResponse,
 )
 from recommender import recommend_products
 
-from locales.i18n import t, normalize_lang
+from locales.i18n import normalize_lang
 from locales.ip_lang import detect_lang_from_ip
 
 # İKLİM SERVİSİ
@@ -25,7 +25,7 @@ from climate_service import get_location_climate_sentence
 # ---------------------------
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="Skincare AI Backend", version="0.8.0")
+app = FastAPI(title="Skincare AI Backend", version="0.9.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -82,17 +82,10 @@ INIT_TOKEN = "bernlab-secret-123"   # İstersen değiştirebilirsin
 @app.get("/admin/init-products")
 @app.post("/admin/init-products")
 def init_products(token: str):
-    """
-    multilang_products.csv dosyasını okuyup veritabanına tüm ürünleri ekler/günceller.
-    URL dahil tüm alanlar güncellenir.
-    """
     if token != INIT_TOKEN:
         raise HTTPException(status_code=403, detail="Not allowed")
 
-    # DB tablolarını garantiye al
     Base.metadata.create_all(bind=engine)
-
-    # SQLite bağlantısı
     conn = sqlite3.connect("skincare.db")
     cursor = conn.cursor()
 
@@ -164,59 +157,10 @@ def init_products(token: str):
 
 
 # ============================================================
-#  PLAN API – LABEL LOCALIZATION
+#  PLAN API – FINAL VERSION (unified response)
 # ============================================================
 
-def localize_labels(lang: str, plan: PlanRequest):
-    """
-    intro / skin_summary içinde görünen gender, cilt tipi,
-    problemler ve hedefler için kullanıcıya gösterilecek metni hazırlar.
-    (recommender yine ham İngilizce key'leri kullanmaya devam ediyor.)
-    """
-    gender_txt = plan.gender or ""
-    skin_txt = plan.skin_type or ""
-    problems_list = plan.problems or []
-    goals_list = plan.goals or []
-
-    if lang == "tr":
-        gender_map = {
-            "female": "kadın",
-            "male": "erkek",
-            "other": "diğer",
-        }
-        skin_map = {
-            "normal": "normal",
-            "dry": "kuru",
-            "oily": "yağlı",
-            "combination": "karma",
-            "sensitive": "hassas",
-        }
-        problem_map = {
-            "acne": "akne / sivilce",
-            "blackheads": "siyah nokta",
-            "redness": "kızarıklık",
-            "dryness": "kuruluk / pullanma",
-            "spots": "leke",
-            "pores": "gözenek problemi",
-        }
-        goal_map = {
-            "hydration": "daha nemli bir cilt",
-            "antiaging": "anti-aging / ince çizgiler",
-            "brightening": "leke açma / daha aydınlık görünüm",
-            "acne_control": "akne kontrolü",
-            "pore_refining": "gözenek sıkılaştırma",
-        }
-
-        gender_txt = gender_map.get(plan.gender, gender_txt)
-        skin_txt = skin_map.get(plan.skin_type, skin_txt)
-        problems_list = [problem_map.get(p, p) for p in problems_list]
-        goals_list = [goal_map.get(g, g) for g in goals_list]
-
-    # Diğer diller için şimdilik İngilizce key’ler olduğu gibi kalsın
-    return gender_txt, skin_txt, problems_list, goals_list
-
-
-@app.post("/api/plan", response_model=PlanReport)
+@app.post("/api/plan", response_model=RecommendationResponse)
 async def create_plan(
     plan: PlanRequest,
     request: Request,
@@ -224,63 +168,23 @@ async def create_plan(
 ):
     lang = request.state.lang
 
-    # Rapor metninde kullanılacak ETİKETLERİ lokalize et
-    gender_txt, skin_txt, problems_list, goals_list = localize_labels(lang, plan)
-
-    # Analiz – recommender hâlâ ham key'lerle çalışıyor
+    # Analiz
     analysis = AnalysisResult(
         skin_type=plan.skin_type,
         problems=plan.problems,
         severity=None,
     )
 
+    # Ürün + metin önerilerinin tamamı recommender içinde üretiliyor
     rec = recommend_products(db, analysis, lang=lang)
 
-    # intro: gender / skin_type lokalize
-    intro = t(
-        lang,
-        "intro",
-        name=plan.name,
-        age=plan.age,
-        gender=gender_txt,
-        skin_type=skin_txt,
-        city=plan.city or "",
-        country=plan.country or "",
-        email=plan.email or "",
-        phone=plan.phone or "",
-    )
-
-    # skin_summary: skin_type + problems + goals lokalize
-    skin_summary = t(
-        lang,
-        "skin_summary",
-        skin_type=skin_txt,
-        problems=", ".join(problems_list),
-        goals=", ".join(goals_list),
-    )
-
-    # lifestyle_tips: kullanıcının yazdıkları
-    lifestyle_tips = t(
-        lang,
-        "lifestyle_tips",
-        lifestyle=plan.lifestyle or "",
-    )
-
-    # İKLİM BAZLI KISA NOT (şehir+ülke+ay'a göre)
+    # İklim cümlesi varsa lifestyle_tips’e ekleyelim
     climate_notes = await get_location_climate_sentence(
         city=plan.city,
         country=plan.country,
         lang=lang,
     )
     if climate_notes:
-        lifestyle_tips = lifestyle_tips + "\n\n" + climate_notes
+        rec.lifestyle_tips = rec.lifestyle_tips + "\n\n" + climate_notes
 
-    return PlanReport(
-        intro=intro,
-        skin_summary=skin_summary,
-        lifestyle_tips=lifestyle_tips,
-        daily_morning_text=t(lang, "daily_morning_text"),
-        daily_night_text=t(lang, "daily_night_text"),
-        weekly_routine=t(lang, "weekly_routine"),
-        products=rec,
-    )
+    return rec

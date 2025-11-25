@@ -28,7 +28,6 @@ export function LanguageSwitcher({ value, onChange }: LanguageSwitcherProps) {
   return (
     <div className="flex items-center gap-2">
       <span className="text-sm text-gray-600">Dil:</span>
-
       <select
         className="border rounded px-2 py-1 text-sm bg-white"
         value={value}

@@ -1,15 +1,17 @@
-import tr from "../locales/tr.json";
-import en from "../locales/en.json";
-import az from "../locales/az.json";
-import ru from "../locales/ru.json";
+import tr from "../api/locales/tr.json";
+import en from "../api/locales/en.json";
+import az from "../api/locales/az.json";
+import ru from "../api/locales/ru.json";
 
-export const dictionaries: any = {
+export type LangCode = "tr" | "en" | "az" | "ru";
+
+const DICTS: Record<LangCode, any> = {
   tr,
   en,
   az,
   ru,
 };
 
-export function getDict(lang: string) {
-  return dictionaries[lang] || dictionaries["en"];
+export function getDict(lang: LangCode) {
+  return DICTS[lang] || DICTS["en"];
 }
